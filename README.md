@@ -1,9 +1,9 @@
 # SAE_2ndSemestre
 
-\target\classes> java Server.MainServer <port>
-\target\classes> java Client.MainCLient <adresse> <port>
+\target\classes> java Server.MainServer PORT
+\target\classes> java Client.MainCLient ADRESSE PORT
 
-avec <port> un entier entre 1025 et 49151 et adresse 127.0.0.1 pour local ou alors serveur
+avec PORT un entier entre 1025 et 49151 et ADRESSE 127.0.0.1 pour local ou alors serveur
 
 
 ## Getting started

@@ -2,7 +2,6 @@ package Graph;
 
 import org.graphstream.graph.Graph;
 import org.graphstream.graph.Node;
-import org.graphstream.graph.Edge;
 import org.graphstream.ui.view.Viewer;
 import org.graphstream.ui.view.ViewerPipe;
 import org.graphstream.ui.view.ViewerListener;
@@ -13,7 +12,7 @@ public class GraphInteractif implements ViewerListener{
 
     public static void main(String[] args) {
         
-        new GraphInteractif().run("7");
+        new GraphInteractif().run("5");
     }
 
     public void run(String i) {

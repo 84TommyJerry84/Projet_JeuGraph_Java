@@ -5,12 +5,23 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/**
+ * La classe CreateGameFrame représente une fenêtre permettant de créer une partie.
+ * L'utilisateur peut y spécifier un numéro de port et choisir un niveau de 1 à 7.
+ */
 public class CreateGameFrame extends JFrame {
     private JTextField portField;
     private JButton createButton;
     private JButton[] levelButtons;
+    private int selectedLevel = -1;
 
+    /**
+     * Constructeur de CreateGameFrame. Initialise et affiche la fenêtre.
+     */
     public CreateGameFrame() {
         setTitle("Créer une Partie");
         setSize(400, 200);
@@ -51,7 +62,7 @@ public class CreateGameFrame extends JFrame {
                 String port = portField.getText();
                 int level = getSelectedLevel() + 1;
                 startServer(port);
-                openGraphGameFrame(1, level);
+                dispose();
             }
         });
         
@@ -59,23 +70,10 @@ public class CreateGameFrame extends JFrame {
         setLocationRelativeTo(null);
         setVisible(true);
     }
-    
-    private int selectedLevel = -1;
 
-    private class LevelButtonListener implements ActionListener {
-        private int levelIndex;
-
-        public LevelButtonListener(int levelIndex) {
-            this.levelIndex = levelIndex;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            selectedLevel = levelIndex;
-            updateButtonAppearance();
-        }
-    }
-    
+    /**
+     * Met à jour l'apparence des boutons de niveau en fonction du niveau sélectionné.
+     */
     private void updateButtonAppearance() {
         for (int i = 0; i < levelButtons.length; i++) {
             if (i == selectedLevel) {
@@ -86,22 +84,49 @@ public class CreateGameFrame extends JFrame {
         }
     }
     
+    /**
+     * Retourne l'index du niveau sélectionné.
+     *
+     * @return l'index du niveau sélectionné
+     */
     private int getSelectedLevel() {
         return selectedLevel;
     }
-    
+
+    /**
+     * Démarre le serveur en exécutant la commande correspondante dans un terminal.
+     *
+     * @param port le numéro de port à utiliser pour le serveur
+     */
     private void startServer(String port) {
-        // Chemin pas beau mais ça marche
-        String command = "cmd /k start java -cp ../../../../target/classes/ Serveur.Serveur " + port;
         try {
+            String url = new java.io.File(CreateGameFrame.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getPath();
+            String command = "cmd /c start cmd /k \"java -cp " + url + " Serveur.Serveur " + port;
             Runtime.getRuntime().exec(command);
-        } catch (IOException e) {
-            e.printStackTrace();    
+        } catch (URISyntaxException | IOException ex) {
+            Logger.getLogger(CreateGameFrame.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
     
-    private void openGraphGameFrame(int playerNumber, int level) {
-        dispose(); // Ferme la fenêtre actuelle
-        GraphGameFrame graphGameFrame = new GraphGameFrame(playerNumber); // Ouvre la fenêtre du jeu du graphe
+    /**
+     * Classe interne pour gérer les actions des boutons de niveau.
+     */
+    private class LevelButtonListener implements ActionListener {
+        private int levelIndex;
+
+        /**
+         * Constructeur pour LevelButtonListener.
+         *
+         * @param levelIndex l'index du niveau associé à ce bouton
+         */
+        public LevelButtonListener(int levelIndex) {
+            this.levelIndex = levelIndex;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            selectedLevel = levelIndex;
+            updateButtonAppearance();
+        }
     }
 }

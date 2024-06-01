@@ -5,12 +5,22 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/**
+ * La classe JoinGameFrame représente une fenêtre permettant de rejoindre une partie.
+ * L'utilisateur peut y spécifier un numéro de port et une adresse IP pour rejoindre une partie.
+ */
 public class JoinGameFrame extends JFrame {
     private JTextField portField;
     private JTextField ipField;
     private JButton joinButton;
 
+    /**
+     * Constructeur de JoinGameFrame. Initialise et affiche la fenêtre.
+     */
     public JoinGameFrame() {
         setTitle("Rejoindre une Partie");
         setSize(400, 200);
@@ -43,7 +53,9 @@ public class JoinGameFrame extends JFrame {
                 String port = portField.getText();
                 String ip = ipField.getText();
                 startClient(ip, port);
-                openGraphGameFrame(2, -1); // Utilisateur 2
+                dispose();
+                // Anciennement appelé ici
+                //openGraphGameFrame(2, -1); // Utilisateur 2
             }
         });
         
@@ -52,17 +64,20 @@ public class JoinGameFrame extends JFrame {
         setVisible(true);
     }
     
-    private void openGraphGameFrame(int playerNumber, int level) {
-        dispose(); // Ferme la fenêtre actuelle
-        GraphGameFrame graphGameFrame = new GraphGameFrame(playerNumber); // Ouvre la fenêtre du jeu du graphe
-    }
-    
+    /**
+     * Démarre le client en exécutant la commande correspondante dans un terminal.
+     *
+     * @param ip l'adresse IP du serveur à rejoindre
+     * @param port le numéro de port à utiliser pour la connexion au serveur
+     */
     private void startClient(String ip, String port) {
-        String command = "cmd /k start java -cp ../../../../target/classes/ Client.Client " + ip + " " + port;
         try {
+            String url = new java.io.File(JoinGameFrame.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getPath();
+            String command = "cmd /c start cmd /k \"java -cp " + url + " Client.Client " + ip + " " + port;
             Runtime.getRuntime().exec(command);
-        } catch (IOException e) {
-            e.printStackTrace();
+            
+        } catch (URISyntaxException | IOException ex) {
+            Logger.getLogger(CreateGameFrame.class.getName()).log(Level.SEVERE, null, ex);
         }
-    }
+    }    
 }

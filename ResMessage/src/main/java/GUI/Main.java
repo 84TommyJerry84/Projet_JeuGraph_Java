@@ -5,7 +5,16 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * La classe {@code Main} contient le point d'entrée du programme et configure l'interface utilisateur principale.
+ */
 public class Main {
+
+    /**
+     * Le point d'entrée du programme.
+     *
+     * @param args Les arguments de la ligne de commande.
+     */
     public static void main(String[] args) {
         // Configuration de l'interface utilisateur dans le thread de dispatch d'événements
         SwingUtilities.invokeLater(new Runnable() {
@@ -16,6 +25,9 @@ public class Main {
         });
     }
 
+    /**
+     * Crée et affiche l'interface graphique principale.
+     */
     private static void createAndShowGUI() {
         // Créer la fenêtre principale
         JFrame frame = new JFrame("Accueil");
@@ -31,7 +43,7 @@ public class Main {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // Ouvrir la fenêtre de création de partie
-                CreateGameFrame createGameFrame = new CreateGameFrame();
+                new CreateGameFrame();
             }
         });
         
@@ -39,7 +51,7 @@ public class Main {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // Ouvrir la fenêtre de rejoindre une partie
-                JoinGameFrame joinGameFrame = new JoinGameFrame();
+                new JoinGameFrame();
             }
         });
         

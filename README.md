@@ -1,5 +1,8 @@
 # SAE_2ndSemestre
+Groupe: Touhami, Cyril et Bastien
+Projet: Application java Jeu de Graphe
 
+Le projet Maven le plus fonctionnel se trouve sur la branche reseau > ResMessage
 
 
 ## Getting started
